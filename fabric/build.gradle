@@ -44,6 +44,14 @@ architectury {
     fabric()
 }
 
+loom {
+    runs {
+        server {
+            runDirectory = project.file("run-server")
+        }
+    }
+}
+
 configurations {
     common {
         canBeResolved = true

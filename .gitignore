@@ -7,9 +7,11 @@
 /fabric/.gradle/
 /fabric/build/
 /fabric/run/
+/fabric/run-server/
 /neoforge/.gradle/
 /neoforge/build/
 /neoforge/run/
+/neoforge/run-server/
 /forge/
 .cache/
 *.log
