@@ -1,5 +1,6 @@
 package net.countered.terrainslabs.block.customslabs.nonfullslabs;
 
+import net.countered.terrainslabs.block.customslabs.CustomSlab;
 import net.countered.terrainslabs.registries.ModBlocksRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -111,7 +112,8 @@ public class FarmlandSlab extends NonFullSlab{
     }
 
     public static void turnToDirt(@Nullable Entity entity, BlockState state, Level level, BlockPos pos) {
-        BlockState blockState = pushEntitiesUp(state, ModBlocksRegistry.DIRT_SLAB.get().defaultBlockState().setValue(TYPE, state.getValue(TYPE)), level, pos);
+        BlockState dirtSlabState = CustomSlab.copySlabProperties(state, ModBlocksRegistry.DIRT_SLAB.get());
+        BlockState blockState = pushEntitiesUp(state, dirtSlabState, level, pos);
         level.setBlockAndUpdate(pos, blockState);
         level.gameEvent(GameEvent.BLOCK_CHANGE, pos, GameEvent.Context.of(entity, blockState));
     }

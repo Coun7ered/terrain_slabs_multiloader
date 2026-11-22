@@ -31,11 +31,33 @@ public class CustomSlab extends SlabBlock {
     }
 
     /**
-     * Replace the slab at the given position with another slab block while preserving the slab TYPE (BOTTOM/TOP/DOUBLE).
+     * Copies shared slab state properties (TYPE, WATERLOGGED, GENERATED) from {@code sourceState} onto {@code targetState}.
+     */
+    public static BlockState copySlabProperties(BlockState sourceState, BlockState targetState) {
+        if (sourceState.hasProperty(TYPE) && targetState.hasProperty(TYPE)) {
+            targetState = targetState.setValue(TYPE, sourceState.getValue(TYPE));
+        }
+        if (sourceState.hasProperty(WATERLOGGED) && targetState.hasProperty(WATERLOGGED)) {
+            targetState = targetState.setValue(WATERLOGGED, sourceState.getValue(WATERLOGGED));
+        }
+        if (sourceState.hasProperty(GENERATED) && targetState.hasProperty(GENERATED)) {
+            targetState = targetState.setValue(GENERATED, sourceState.getValue(GENERATED));
+        }
+        return targetState;
+    }
+
+    /**
+     * Copies shared slab state properties (TYPE, WATERLOGGED, GENERATED) from {@code sourceState} onto {@code targetSlab}'s default state.
+     */
+    public static BlockState copySlabProperties(BlockState sourceState, Block targetSlab) {
+        return copySlabProperties(sourceState, targetSlab.defaultBlockState());
+    }
+
+    /**
+     * Replace the slab at the given position with another slab block while preserving TYPE, WATERLOGGED, and GENERATED.
      */
     protected static void replaceWithSlabPreserveType(Level level, BlockPos pos, BlockState currentState, Block targetSlab) {
-        SlabType slabType = currentState.getValue(TYPE);
-        level.setBlockAndUpdate(pos, targetSlab.defaultBlockState().setValue(TYPE, slabType));
+        level.setBlockAndUpdate(pos, copySlabProperties(currentState, targetSlab));
     }
 
     @Override

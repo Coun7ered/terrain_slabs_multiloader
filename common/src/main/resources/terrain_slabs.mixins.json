@@ -6,6 +6,8 @@
   "client": [
   ],
   "mixins": [
+    "blocks.BlockTransformerMixin",
+    "blocks.GrassBlockMixin",
     "blocks.SpreadingSnowyDirtBlockMixin",
     "generation.DeltaFeatureMixin",
     "generation.MixinDiskFeature",

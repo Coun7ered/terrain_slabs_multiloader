@@ -138,6 +138,13 @@ public class ModLootTableProvider extends FabricBlockLootSubProvider {
                                                         .apply(
                                                                 SetItemCountFunction.setCount(Holder.direct(new ConstantValue(2)))
                                                                         .when(MatchBlock.blockMatches(this.blocks, slab, StatePropertiesPredicate.Builder.properties().hasProperty(SlabBlock.TYPE, SlabType.DOUBLE)))
+                                                        ),
+
+                                                // 4. Fallback (GENERATED=false): Drop the slab item itself
+                                                LootItem.lootTableItem(slab)
+                                                        .apply(
+                                                                SetItemCountFunction.setCount(Holder.direct(new ConstantValue(2)))
+                                                                        .when(MatchBlock.blockMatches(this.blocks, slab, StatePropertiesPredicate.Builder.properties().hasProperty(SlabBlock.TYPE, SlabType.DOUBLE)))
                                                         )
                                         )
                                 )

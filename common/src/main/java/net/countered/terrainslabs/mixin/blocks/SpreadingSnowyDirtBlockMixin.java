@@ -2,6 +2,7 @@ package net.countered.terrainslabs.mixin.blocks;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import net.countered.terrainslabs.block.customslabs.CustomSlab;
 import net.countered.terrainslabs.registries.ModBlocksRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
@@ -46,18 +47,16 @@ public abstract class SpreadingSnowyDirtBlockMixin {
         BlockState current = level.getBlockState(targetPos);
 
         if (current.is(ModBlocksRegistry.DIRT_SLAB.get())) {
-            BlockState slab;
+            Block targetSlab;
             if (vanillaNewState.is(Blocks.GRASS_BLOCK)) {
-                slab = ModBlocksRegistry.GRASS_SLAB.get().defaultBlockState();
+                targetSlab = ModBlocksRegistry.GRASS_SLAB.get();
             } else if (vanillaNewState.is(Blocks.MYCELIUM)) {
-                slab = ModBlocksRegistry.MYCELIUM_SLAB.get().defaultBlockState();
+                targetSlab = ModBlocksRegistry.MYCELIUM_SLAB.get();
             } else {
                 return false;
             }
 
-            slab = slab
-                    .setValue(BlockStateProperties.SLAB_TYPE, current.getValue(BlockStateProperties.SLAB_TYPE))
-                    .setValue(BlockStateProperties.WATERLOGGED, current.getValue(BlockStateProperties.WATERLOGGED))
+            BlockState slab = CustomSlab.copySlabProperties(current, targetSlab)
                     .setValue(BlockStateProperties.SNOWY, vanillaNewState.getValue(BlockStateProperties.SNOWY));
 
             return callCanPropagate(slab, level, targetPos)

@@ -80,6 +80,21 @@
                 "count": 2
               },
               "name": "minecraft:gravel"
+            },
+            {
+              "type": "minecraft:item",
+              "modifier": {
+                "type": "minecraft:set_count",
+                "condition": {
+                  "type": "minecraft:match_block",
+                  "blocks": "terrain_slabs:gravel_slab",
+                  "state": {
+                    "type": "double"
+                  }
+                },
+                "count": 2
+              },
+              "name": "terrain_slabs:gravel_slab"
             }
           ]
         }

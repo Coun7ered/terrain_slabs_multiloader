@@ -26,7 +26,10 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
                 ModBlocksRegistry.LIGHT_GRAY_TERRACOTTA_SLAB.getKey(),
                 ModBlocksRegistry.WHITE_TERRACOTTA_SLAB.getKey(),
                 ModBlocksRegistry.BROWN_TERRACOTTA_SLAB.getKey(),
-                ModBlocksRegistry.YELLOW_TERRACOTTA_SLAB.getKey()
+                ModBlocksRegistry.YELLOW_TERRACOTTA_SLAB.getKey(),
+                ModBlocksRegistry.LIGHT_BLUE_TERRACOTTA_SLAB.getKey(),
+                ModBlocksRegistry.CYAN_TERRACOTTA_SLAB.getKey(),
+                ModBlocksRegistry.BLACK_TERRACOTTA_SLAB.getKey()
         );
 
         this.builder(ModBlockTags.DIRT_SLABS).add(

@@ -17,6 +17,7 @@ import net.countered.terrainslabs.block.customslabs.soilslabs.SoilSlab;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.util.ColorRGBA;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -75,7 +76,7 @@ public class ModBlocksRegistry {
             "dirt_slab",
             BlockBehaviour.Properties.ofFullCopy(Blocks.DIRT),
             CustomSlab::new
-    );;
+    );
     public static final RegistrySupplier<Block> COARSE_SLAB = registerBlock(
             "coarse_slab",
             BlockBehaviour.Properties.ofFullCopy(Blocks.COARSE_DIRT),
@@ -131,17 +132,17 @@ public class ModBlocksRegistry {
     public static final RegistrySupplier<Block> GRAVEL_SLAB = registerBlock(
             "gravel_slab",
             BlockBehaviour.Properties.ofFullCopy(Blocks.GRAVEL),
-            GravityAffectedSlab::new
+            props -> new GravityAffectedSlab(new ColorRGBA(-8356741), Blocks.GRAVEL, props)
     );
     public static final RegistrySupplier<Block> SAND_SLAB = registerBlock(
             "sand_slab",
             BlockBehaviour.Properties.ofFullCopy(Blocks.SAND),
-            GravityAffectedSlab::new
+            props -> new GravityAffectedSlab(new ColorRGBA(14406560), Blocks.SAND, props)
     );
     public static final RegistrySupplier<Block> RED_SAND_SLAB = registerBlock(
             "red_sand_slab",
             BlockBehaviour.Properties.ofFullCopy(Blocks.RED_SAND),
-            GravityAffectedSlab::new
+            props -> new GravityAffectedSlab(new ColorRGBA(11098145), Blocks.RED_SAND, props)
     );
 
     public static final RegistrySupplier<Block> TERRACOTTA_SLAB = registerBlock(

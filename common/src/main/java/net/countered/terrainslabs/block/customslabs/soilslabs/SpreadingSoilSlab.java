@@ -57,10 +57,8 @@ public abstract class SpreadingSoilSlab extends SoilSlab {
                     BlockPos targetPos = pos.offset(random.nextInt(3) - 1, random.nextInt(5) - 3, random.nextInt(3) - 1);
                     BlockState targetState = level.getBlockState(targetPos);
                     if (targetState.is(ModBlocksRegistry.DIRT_SLAB.get())) {
-                        BlockState grassSlabState = this.defaultBlockState()
-                                .setValue(TYPE, targetState.getValue(TYPE))
-                                .setValue(SNOWY, level.getBlockState(targetPos.above()).is(Blocks.SNOW))
-                                .setValue(WATERLOGGED, targetState.getValue(WATERLOGGED));
+                        BlockState grassSlabState = CustomSlab.copySlabProperties(targetState, this)
+                                .setValue(SNOWY, level.getBlockState(targetPos.above()).is(Blocks.SNOW));
 
                         if (canPropagate(grassSlabState, level, targetPos)) {
                             level.setBlockAndUpdate(targetPos, grassSlabState);
@@ -81,4 +79,3 @@ public abstract class SpreadingSoilSlab extends SoilSlab {
 
     public abstract BlockState getVanillaFullBlockCounterpart();
 }
-

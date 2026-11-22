@@ -1,5 +1,21 @@
 # Changelog
 
+## v3.5.1
+
+### Changed
+- Improved on slab targeting raytracing performance and compatibility
+
+### Fixed
+- Player-placed gravel slabs now drop themselves when mined without Silk Touch
+- Bonemealing grass slabs now grows grass, tall grass, and biome flowers matching vanilla grass blocks
+- Bonemealing crimson and warped nylium slabs now grows nether vegetation (roots, fungi, nether sprouts, and twisting vines) matching vanilla nylium
+- Tilling, flattening, decaying, or trampling terrain slabs (including farmland, path, grass, mycelium, and nylium slabs) now preserves slab type, waterlogged, and generated states
+- Falling sand, red sand, and gravel slabs now emit dust particles with their matching vanilla colors and from the underside of top slabs
+- Mycelium bottom slabs now spawn particles at the slab surface height instead of floating half a block above
+- Added light blue, cyan, and black terracotta slabs to the `terrain_slabs:terracotta_slabs` block tag (allowing dry vegetation placement)
+
+***
+
 ## v3.5.0
 
 ### Added
@@ -147,12 +163,10 @@ Following experimental options have been added to the config:
 ### Fixed
 
 ## [3.0.4]
-
 ### Fixed
 - fix random waterlogged slabs
 - fix game freeze when playing with other world generation mods
 
 ## [3.0.3]
-
 ### Fixed
 - fix trees generating on slabs
