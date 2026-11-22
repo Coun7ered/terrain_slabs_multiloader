@@ -7,7 +7,7 @@
       },
       "trigger": "minecraft:recipe_unlocked"
     },
-    "has_white_terracotta_block": {
+    "has_white_terracotta": {
       "conditions": {
         "items": [
           {
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_white_terracotta_block"
+      "has_white_terracotta"
     ]
   ],
   "rewards": {

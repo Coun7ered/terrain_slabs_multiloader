@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_crimson_nylium_block": {
+    "has_crimson_nylium": {
       "conditions": {
         "items": [
           {
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_crimson_nylium_block"
+      "has_crimson_nylium"
     ]
   ],
   "rewards": {

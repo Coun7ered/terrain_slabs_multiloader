@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_coarse_dirt_block": {
+    "has_coarse_dirt": {
       "conditions": {
         "items": [
           {
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_coarse_dirt_block"
+      "has_coarse_dirt"
     ]
   ],
   "rewards": {

@@ -3,6 +3,8 @@ package net.countered.datagen;
 
 import net.countered.terrainslabs.block.customslabs.CustomSlab;
 import net.countered.terrainslabs.registries.ModBlocksRegistry;
+import net.countered.terrainslabs.registries.SlabEntry;
+import net.countered.terrainslabs.registries.SlabEntry.SlabLoot;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
 import net.minecraft.advancements.predicates.StatePropertiesPredicate;
@@ -10,11 +12,9 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -36,71 +36,23 @@ public class ModLootTableProvider extends FabricBlockLootSubProvider {
 
     @Override
     public void generate() {
-        this.add(ModBlocksRegistry.DIRT_SLAB.get(), block -> silkSlabDrops(block, Blocks.DIRT));
-        this.add(ModBlocksRegistry.MUD_SLAB.get(), block -> silkSlabDrops(block, Blocks.MUD));
-        this.add(ModBlocksRegistry.COARSE_SLAB.get(), block -> silkSlabDrops(block, Blocks.COARSE_DIRT));
-        this.add(ModBlocksRegistry.DEEPSLATE_SLAB.get(), block -> silkSlabDrops(block, Blocks.COBBLED_DEEPSLATE));
-        this.add(ModBlocksRegistry.MOSS_SLAB.get(), block -> silkSlabDrops(block, Blocks.MOSS_BLOCK));
-
-        //terralith
-        this.add(ModBlocksRegistry.CALCITE_SLAB.get(), block -> silkSlabDrops(block, Blocks.CALCITE));
-        this.add(ModBlocksRegistry.SMOOTH_BASALT_SLAB.get(), block -> silkSlabDrops(block, Blocks.SMOOTH_BASALT));
-        this.add(ModBlocksRegistry.LIGHT_BLUE_TERRACOTTA_SLAB.get(), block -> silkSlabDrops(block, Blocks.DYED_TERRACOTTA.lightBlue()));
-        this.add(ModBlocksRegistry.CYAN_TERRACOTTA_SLAB.get(), block -> silkSlabDrops(block, Blocks.DYED_TERRACOTTA.cyan()));
-        this.add(ModBlocksRegistry.ICE_SLAB.get(), block -> silkSlabDrops(block, Blocks.ICE));
-        this.add(ModBlocksRegistry.ROOTED_DIRT_SLAB.get(), block -> silkSlabDrops(block, Blocks.ROOTED_DIRT));
-        this.add(ModBlocksRegistry.PACKED_MUD_SLAB.get(), block -> silkSlabDrops(block, Blocks.PACKED_MUD));
-        this.add(ModBlocksRegistry.BLUE_ICE_SLAB.get(), block -> silkSlabDrops(block, Blocks.BLUE_ICE));
-        this.add(ModBlocksRegistry.BLACK_TERRACOTTA_SLAB.get(), block -> silkSlabDrops(block, Blocks.DYED_TERRACOTTA.black()));
-        this.add(ModBlocksRegistry.CUSTOM_PRISMARINE_SLAB.get(), block -> silkSlabDrops(block, Blocks.PRISMARINE));
-        this.add(ModBlocksRegistry.SAND_SLAB.get(), block -> silkSlabDrops(block, Blocks.SAND));
-        this.add(ModBlocksRegistry.RED_SAND_SLAB.get(), block -> silkSlabDrops(block, Blocks.RED_SAND));
-
-        this.add(ModBlocksRegistry.TERRACOTTA_SLAB.get(), block -> silkSlabDrops(block, Blocks.TERRACOTTA));
-        this.add(ModBlocksRegistry.RED_TERRACOTTA_SLAB.get(), block -> silkSlabDrops(block, Blocks.DYED_TERRACOTTA.red()));
-        this.add(ModBlocksRegistry.ORANGE_TERRACOTTA_SLAB.get(), block -> silkSlabDrops(block, Blocks.DYED_TERRACOTTA.orange()));
-        this.add(ModBlocksRegistry.LIGHT_GRAY_TERRACOTTA_SLAB.get(), block -> silkSlabDrops(block, Blocks.DYED_TERRACOTTA.lightGray()));
-        this.add(ModBlocksRegistry.WHITE_TERRACOTTA_SLAB.get(), block -> silkSlabDrops(block, Blocks.DYED_TERRACOTTA.white()));
-        this.add(ModBlocksRegistry.BROWN_TERRACOTTA_SLAB.get(), block -> silkSlabDrops(block, Blocks.DYED_TERRACOTTA.brown()));
-        this.add(ModBlocksRegistry.YELLOW_TERRACOTTA_SLAB.get(), block -> silkSlabDrops(block, Blocks.DYED_TERRACOTTA.yellow()));
-
-        this.add(ModBlocksRegistry.CUSTOM_STONE_SLAB.get(), block -> silkDropsVanilla(block, Blocks.STONE_SLAB, Blocks.COBBLESTONE));
-        this.add(ModBlocksRegistry.CUSTOM_ANDESITE_SLAB.get(), block -> silkDropsVanilla(block, Blocks.ANDESITE_SLAB, Blocks.ANDESITE));
-        this.add(ModBlocksRegistry.CUSTOM_DIORITE_SLAB.get(), block -> silkDropsVanilla(block, Blocks.DIORITE_SLAB, Blocks.DIORITE));
-        this.add(ModBlocksRegistry.CUSTOM_GRANITE_SLAB.get(), block -> silkDropsVanilla(block, Blocks.GRANITE_SLAB, Blocks.GRANITE));
-        this.add(ModBlocksRegistry.CUSTOM_SANDSTONE_SLAB.get(), block -> silkDropsVanilla(block, Blocks.SANDSTONE_SLAB, Blocks.SANDSTONE));
-        this.add(ModBlocksRegistry.CUSTOM_RED_SANDSTONE_SLAB.get(), block -> silkDropsVanilla(block, Blocks.RED_SANDSTONE_SLAB, Blocks.RED_SANDSTONE));
-        this.add(ModBlocksRegistry.CUSTOM_COBBLESTONE_SLAB.get(), block -> silkDropsVanilla(block, Blocks.COBBLESTONE_SLAB, Blocks.COBBLESTONE));
-        this.add(ModBlocksRegistry.CUSTOM_MOSSY_COBBLESTONE_SLAB.get(), block -> silkDropsVanilla(block, Blocks.MOSSY_COBBLESTONE_SLAB, Blocks.MOSSY_COBBLESTONE));
-        this.add(ModBlocksRegistry.CUSTOM_COBBLED_DEEPSLATE_SLAB.get(), block -> silkDropsVanilla(block, Blocks.COBBLED_DEEPSLATE_SLAB, Blocks.COBBLED_DEEPSLATE));
-        this.add(ModBlocksRegistry.CUSTOM_TUFF_SLAB.get(), block -> silkDropsVanilla(block, Blocks.TUFF_SLAB, Blocks.TUFF));
-        this.add(ModBlocksRegistry.CUSTOM_CINNABAR_SLAB.get(), block -> silkDropsVanilla(block, Blocks.CINNABAR_SLAB, Blocks.CINNABAR));
-        this.add(ModBlocksRegistry.CUSTOM_SULFUR_SLAB.get(), block -> silkDropsVanilla(block, Blocks.SULFUR_SLAB, Blocks.SULFUR));
-
-        this.add(ModBlocksRegistry.MYCELIUM_SLAB.get(), block -> silkDropsOther(block, ModBlocksRegistry.DIRT_SLAB.get(), Blocks.DIRT));
-        this.add(ModBlocksRegistry.PODZOL_SLAB.get(), block -> silkDropsOther(block, ModBlocksRegistry.DIRT_SLAB.get(), Blocks.DIRT));
-        this.add(ModBlocksRegistry.GRASS_SLAB.get(), block -> silkDropsOther(block, ModBlocksRegistry.DIRT_SLAB.get(), Blocks.DIRT));
-        this.add(ModBlocksRegistry.PATH_SLAB.get(), block -> silkDropsOther(block, ModBlocksRegistry.DIRT_SLAB.get(), Blocks.DIRT));
-        this.add(ModBlocksRegistry.FARMLAND_SLAB.get(), block -> silkDropsOther(block, ModBlocksRegistry.DIRT_SLAB.get(), Blocks.DIRT));
-
-        this.add(ModBlocksRegistry.SOUL_SAND_SLAB.get(), block -> silkSlabDrops(block, Blocks.SOUL_SAND));
-        this.add(ModBlocksRegistry.SOUL_SOIL_SLAB.get(), block -> silkSlabDrops(block, Blocks.SOUL_SOIL));
-        this.add(ModBlocksRegistry.NETHERRACK_SLAB.get(), block -> silkSlabDrops(block, Blocks.NETHERRACK));
-        this.add(ModBlocksRegistry.WARPED_NYLIUM_SLAB.get(), block -> silkSlabDrops(block, Blocks.NETHERRACK));
-        this.add(ModBlocksRegistry.CRIMSON_NYLIUM_SLAB.get(), block -> silkSlabDrops(block, Blocks.NETHERRACK));
-        this.add(ModBlocksRegistry.BASALT_SLAB.get(), block -> silkSlabDrops(block, Blocks.BASALT));
-        this.add(ModBlocksRegistry.CUSTOM_BLACKSTONE_SLAB.get(), block -> silkSlabDrops(block, Blocks.BLACKSTONE));
-        this.add(ModBlocksRegistry.ENDSTONE_SLAB.get(), block -> silkSlabDrops(block, Blocks.END_STONE));
-
-        this.add(ModBlocksRegistry.PACKED_ICE_SLAB.get(), this::onlySilkSlabDrops);
-
-        this.add(ModBlocksRegistry.SNOW_SLAB.get(), block -> silkSlabDropsParts(block, Items.SNOWBALL));
-        this.add(ModBlocksRegistry.CLAY_SLAB.get(), block -> silkSlabDropsParts(block, Items.CLAY_BALL));
-
-        this.add(
-                ModBlocksRegistry.GRAVEL_SLAB.get(),
-                block -> gravelSlabDrops(block, Blocks.GRAVEL, Items.FLINT, this.enchantments)
-        );
+        for (SlabEntry entry : ModBlocksRegistry.getAllSlabs()) {
+            Block slab = entry.get();
+            this.add(slab, block -> switch (entry.loot()) {
+                case SlabLoot.Standard(Block naturalDrop) ->
+                        silkSlabDrops(block, naturalDrop != null ? naturalDrop : entry.sourceBlock());
+                case SlabLoot.VanillaSlab(Block vanillaSlab, Block naturalDrop) ->
+                        silkDropsVanilla(block, vanillaSlab, naturalDrop != null ? naturalDrop : entry.sourceBlock());
+                case SlabLoot.OtherSlab(var artificialDrop, Block naturalDrop) ->
+                        silkDropsOther(block, artificialDrop.get(), naturalDrop);
+                case SlabLoot.OnlySilkTouch() ->
+                        onlySilkSlabDrops(block);
+                case SlabLoot.Parts(Item partDrop) ->
+                        silkSlabDropsParts(block, partDrop);
+                case SlabLoot.Gravel(Block gravelDrop, Item flintDrop) ->
+                        gravelSlabDrops(block, gravelDrop, flintDrop, this.enchantments);
+            });
+        }
     }
 
     /**

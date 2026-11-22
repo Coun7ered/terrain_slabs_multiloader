@@ -1,6 +1,6 @@
 {
   "values": [
-    "#terrain_slabs:dirt_slabs",
-    "terrain_slabs:farmland_slab"
+    "terrain_slabs:farmland_slab",
+    "#terrain_slabs:dirt_slabs"
   ]
 }

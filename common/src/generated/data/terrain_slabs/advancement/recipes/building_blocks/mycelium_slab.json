@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_mycelium_block": {
+    "has_mycelium": {
       "conditions": {
         "items": [
           {
@@ -21,7 +21,7 @@
   "requirements": [
     [
       "has_the_recipe",
-      "has_mycelium_block"
+      "has_mycelium"
     ]
   ],
   "rewards": {
