@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.5.2
+
+### Fixed
+- Fixed mixin compatibility crash with Lithium when raycasting blocks on slabs
+
+***
+
 ## v3.5.1
 
 ### Changed

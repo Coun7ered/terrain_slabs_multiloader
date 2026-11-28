@@ -20,7 +20,9 @@ import org.spongepowered.asm.mixin.injection.At;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 
-@Mixin(BlockGetter.class)
+// Higher priority than default (1000) so @WrapOperation can inject into BlockGetter#clip
+// even when optimization mods like Lithium @Overwrite clip at default priority while still delegating to traverseBlocks.
+@Mixin(value = BlockGetter.class, priority = 1500)
 public interface MixinRaytrace {
 
     /**
