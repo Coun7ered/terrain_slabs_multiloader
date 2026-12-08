@@ -1,0 +1,28 @@
+name: Feature Request
+description: Suggest a new feature or improvement for Terrain Slabs
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Feature Description
+      description: Clearly describe the feature or improvement you would like to see.
+    validations:
+      required: true
+
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Why would this be useful?
+      description: Explain the problem this solves or how it improves gameplay/configuration.
+    validations:
+      required: true
+
+  - type: textarea
+    id: context
+    attributes:
+      label: Additional Context / Screenshots
+      description: Add any mockups, screenshots, or examples if applicable.
+    validations:
+      required: false
