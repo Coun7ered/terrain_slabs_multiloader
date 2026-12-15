@@ -36,7 +36,7 @@ public abstract class MixinOreFeature {
     private void terrain_slabs$updateSlabs(
             WorldGenLevel level, RandomSource random,
             double minX, double maxX, double minZ, double maxZ, double minY, double maxY,
-            int x, int y, int z, int width, int height,
+            int x, int y, int z,
             CallbackInfoReturnable<Boolean> cir,
             @Local(ordinal = 0) BlockPos.MutableBlockPos mutableBlockPos,
             @Local(ordinal = 0) BlockReplacement targetBlockState,

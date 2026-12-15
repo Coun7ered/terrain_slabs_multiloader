@@ -9,7 +9,6 @@ import net.minecraft.client.renderer.block.BlockModelLighter;
 import net.minecraft.client.resources.model.geometry.BakedQuad;
 import net.minecraft.core.BlockPos;
 import net.minecraft.tags.BlockTags;
-import net.minecraft.util.ARGB;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.model.ao.EnhancedBlockModelLighter;
 import org.spongepowered.asm.mixin.Mixin;
@@ -29,14 +28,14 @@ public abstract class EnhancedBlockModelLighterMixin extends BlockModelLighter {
         this.prepareQuadFlat(level, state, pos, -1, quad, flat);
 
         for (int i = 0; i < 4; i++) {
-            out.setColor(i, terrainslabs$lerpGray(out.getColor(i), flat.getColor(i), TSConfig.getSlabAoStrength()));
+            out.setBrightness(i, terrainslabs$lerpBrightness(out.getBrightness(i), flat.getBrightness(i), TSConfig.getSlabAoStrength()));
         }
     }
 
     @Unique
-    private static int terrainslabs$lerpGray(int ao, int flat, float t) {
+    private static short terrainslabs$lerpBrightness(short ao, short flat, float t) {
         int a = ao & 0xFF;
         int f = flat & 0xFF;
-        return ARGB.gray(Math.round(a + (f - a) * t) / 255f);
+        return (short) Math.round(a + (f - a) * t);
     }
 }
