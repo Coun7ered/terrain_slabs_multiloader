@@ -10,7 +10,6 @@ import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.level.material.FlowingFluid;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -41,7 +40,7 @@ public abstract class FlowingFluidMixin {
             BlockGetter level,
             BlockPos pos,
             BlockState state,
-            Fluid fluid,
+            FluidState fluidState,
             CallbackInfoReturnable<Boolean> cir
     ) {
         if (TSConfig.doFluidsDestroyGeneration() && terrain_slabs$isBreakableGeneratedSlab(state)) {
