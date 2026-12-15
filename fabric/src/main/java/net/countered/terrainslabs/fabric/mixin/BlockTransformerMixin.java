@@ -1,4 +1,4 @@
-package net.countered.terrainslabs.mixin.blocks;
+package net.countered.terrainslabs.fabric.mixin;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -19,7 +19,7 @@ public class BlockTransformerMixin {
      * transform one slab into another (e.g. grass/dirt slab -> farmland/path slab).
      */
     @WrapOperation(
-            method = "transformBlock",
+            method = "transformBlock(Lnet/minecraft/world/item/context/UseOnContext;)Lnet/minecraft/world/InteractionResult;",
             at = @At(
                     value = "INVOKE",
                     target = "Lnet/minecraft/world/level/Level;setBlock(Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;I)Z"
