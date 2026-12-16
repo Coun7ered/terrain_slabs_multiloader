@@ -30,7 +30,7 @@ side = "BOTH"
 [[dependencies.terrain_slabs]]
 modId = "architectury"
 type = "required"
-versionRange = "[22.0.2,)"
+versionRange = "[22.1.7,)"
 ordering = "AFTER"
 side = "BOTH"
 
