@@ -16,7 +16,7 @@ iconFile = "icon.png"
 [[dependencies.terrain_slabs]]
 modId = "neoforge"
 type = "required"
-versionRange = "[26.3.0.7-beta,26.4)"
+versionRange = "[26.3.0.58-beta,26.4)"
 ordering = "NONE"
 side = "BOTH"
 

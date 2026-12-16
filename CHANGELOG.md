@@ -1,5 +1,12 @@
 # Changelog
 
+## v3.5.3
+
+### Fixed
+- Fixed startup crash on newer NeoForge 26.3 versions (26.3.0.58-beta+) caused by `BlockTransformer#transformBlock` overload
+
+***
+
 ## v3.5.2
 
 ### Fixed
