@@ -442,6 +442,7 @@ public class SlabFeature implements Feature {
             slabState = slab.defaultBlockState();
         }
 
+        if (!slabState.hasProperty(BlockStateProperties.SLAB_TYPE)) return;
         slabState = CustomSlab.markGenerated(slabState).setValue(BlockStateProperties.SLAB_TYPE, SlabType.TOP);
         if (slabState.hasProperty(BlockStateProperties.WATERLOGGED)) {
             slabState = slabState.setValue(BlockStateProperties.WATERLOGGED, waterlogged);

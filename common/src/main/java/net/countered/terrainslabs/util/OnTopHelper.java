@@ -58,11 +58,19 @@ public class OnTopHelper {
     }
 
     /**
+     * Checks if the given state is a bottom slab.
+     */
+    public static boolean isBottomSlab(BlockState state) {
+        return state.getBlock() instanceof SlabBlock
+                && state.hasProperty(SlabBlock.TYPE)
+                && state.getValue(SlabBlock.TYPE) == SlabType.BOTTOM;
+    }
+
+    /**
      * Checks if the block at pos is a bottom slab.
      */
     public static boolean isBottomSlab(BlockGetter level, BlockPos pos) {
-        BlockState state = level.getBlockState(pos);
-        return state.getBlock() instanceof SlabBlock && state.getValue(SlabBlock.TYPE) == SlabType.BOTTOM;
+        return isBottomSlab(level.getBlockState(pos));
     }
 
     /**
@@ -75,7 +83,9 @@ public class OnTopHelper {
         if (isBottomSlab(level, pos.below())) {
             return true;
         }
-        if (state.getBlock() instanceof DoublePlantBlock && state.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER) {
+        if (state.getBlock() instanceof DoublePlantBlock
+                && state.hasProperty(DoublePlantBlock.HALF)
+                && state.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER) {
             return isBottomSlab(level, pos.below(2));
         }
         return false;

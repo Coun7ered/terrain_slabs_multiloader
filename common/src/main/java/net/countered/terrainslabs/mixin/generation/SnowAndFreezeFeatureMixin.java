@@ -40,6 +40,7 @@ public class SnowAndFreezeFeatureMixin {
 
         BlockState belowState = level.getBlockState(belowPos);
         if (!belowState.is(BlockTags.SLABS)) return;
+        if (!belowState.hasProperty(SlabBlock.TYPE)) return;
         if (belowState.is(ModBlocksRegistry.SNOW_SLAB.get())) return;
         if (belowState.is(BlockTags.WOODEN_SLABS)) return;
         if (belowState.is(BlockTags.CANNOT_SUPPORT_SNOW_LAYER)) return;
@@ -51,14 +52,7 @@ public class SnowAndFreezeFeatureMixin {
                 && level.getBrightness(LightLayer.BLOCK, topPos) < 10
                 && level.getBlockState(topPos).isAir()) {
 
-            BlockState newSlab = ModBlocksRegistry.SNOW_SLAB.get().defaultBlockState()
-                    .setValue(SlabBlock.TYPE, belowState.getValue(SlabBlock.TYPE));
-            if (belowState.hasProperty(SlabBlock.WATERLOGGED)) {
-                newSlab = newSlab.setValue(SlabBlock.WATERLOGGED, belowState.getValue(SlabBlock.WATERLOGGED));
-            }
-            if (belowState.hasProperty(CustomSlab.GENERATED)) {
-                newSlab = newSlab.setValue(CustomSlab.GENERATED, belowState.getValue(CustomSlab.GENERATED));
-            }
+            BlockState newSlab = CustomSlab.copySlabProperties(belowState, ModBlocksRegistry.SNOW_SLAB.get());
             level.setBlock(belowPos, newSlab, 2);
         }
     }

@@ -51,11 +51,13 @@ public class MixinDiskFeature {
 
         BlockState currentState = level.getBlockState(targetPos);
 
-        if (currentState.getBlock() instanceof SlabBlock && !currentState.is(newSlabBlock)) {
-            BlockState newState = newSlabBlock.defaultBlockState()
-                    .setValue(SlabBlock.TYPE, currentState.getValue(SlabBlock.TYPE));
-            newState = CustomSlab.markGenerated(newState)
-                    .setValue(SlabBlock.WATERLOGGED, currentState.getValue(SlabBlock.WATERLOGGED));
+        if (currentState.getBlock() instanceof SlabBlock
+                && !currentState.is(newSlabBlock)
+                && currentState.hasProperty(SlabBlock.TYPE)) {
+            BlockState defaultNewState = newSlabBlock.defaultBlockState();
+            if (!defaultNewState.hasProperty(SlabBlock.TYPE)) return;
+
+            BlockState newState = CustomSlab.markGenerated(CustomSlab.copySlabProperties(currentState, defaultNewState));
             level.setBlock(targetPos, newState, 2);
         }
     }
