@@ -47,6 +47,7 @@ public class ModSlabsMap {
                 blockId.getPath() + "_slab"
         );
         return BuiltInRegistries.BLOCK.getOptional(slabId)
-                .filter(SlabBlock.class::isInstance);
+                .filter(candidate -> candidate instanceof SlabBlock
+                        && candidate.defaultBlockState().hasProperty(SlabBlock.TYPE));
     }
 }

@@ -7,10 +7,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.block.DoublePlantBlock;
-import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.DoubleBlockHalf;
-import net.minecraft.world.level.block.state.properties.SlabType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -54,9 +52,10 @@ public interface MixinRaytrace {
             boolean checkAbove = false;
             boolean expectUpperDoublePlant = false;
 
-            if (state.getBlock() instanceof SlabBlock && state.getValue(SlabBlock.TYPE) == SlabType.BOTTOM) {
+            if (OnTopHelper.isBottomSlab(state)) {
                 checkAbove = true;
             } else if (state.getBlock() instanceof DoublePlantBlock
+                    && state.hasProperty(DoublePlantBlock.HALF)
                     && state.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.LOWER
                     && OnTopHelper.isBottomSlab(self, blockPos.below())) {
                 checkAbove = true;
@@ -70,7 +69,9 @@ public interface MixinRaytrace {
             BlockPos abovePos = blockPos.above();
             BlockState aboveState = self.getBlockState(abovePos);
             boolean aboveShifted = expectUpperDoublePlant
-                    ? (aboveState.getBlock() instanceof DoublePlantBlock && aboveState.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER)
+                    ? (aboveState.getBlock() instanceof DoublePlantBlock
+                            && aboveState.hasProperty(DoublePlantBlock.HALF)
+                            && aboveState.getValue(DoublePlantBlock.HALF) == DoubleBlockHalf.UPPER)
                     : OnTopHelper.isCandidate(aboveState);
 
             if (!aboveShifted) {
